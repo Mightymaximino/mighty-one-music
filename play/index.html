@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+<meta name="theme-color" content="#101013">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'self' blob: ; img-src blob: data:; media-src blob:; font-src blob:; style-src 'unsafe-inline'; script-src 'sha256-hhvLT0HzeRQz37IiSQ7abUwWaqeTNjeH+YXhtpZ+jmw=' blob:">
+<title>Mighty One Music • Private playtest</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle fill='%23ffbe63' cx='24' cy='24' r='24'/%3E%3Cpath d='M10 35V13h6l8 10 8-10h6v22h-6V22l-8 10-8-10v13z'/%3E%3C/svg%3E">
+<style id="splashStyle">
+*{box-sizing:border-box}
+body{background:#0e1015;color:#fffaf2;margin:0;font:500 16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+#intro{min-height:100vh;min-height:100dvh;isolation:isolate;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:max(32px,env(safe-area-inset-top)) max(7vw,22px) max(7vh,env(safe-area-inset-bottom));background:radial-gradient(ellipse at 70% 16%,#272c40,transparent 70%),#0e1015}
+header,header b,.eyeline,.transfer{display:flex;align-items:center;gap:12px}
+header,.eyeline,.transfer{font-size:11px;text-transform:uppercase;letter-spacing:.145em;font-weight:800}
+header b{font-size:12px}
+header i{display:flex;justify-content:center;align-items:center;height:38px;width:38px;color:#111;background:#ffc56a;font-size:22px;letter-spacing:0;font-weight:950;transform:rotate(-9deg);border-radius:50%}
+#portraits{position:absolute;z-index:-1;inset:0 0 0 auto;width:min(64%,112vh);background:#111;opacity:0;display:flex;transition:opacity .3s ease}
+#portraits.on{opacity:1}
+#portraits:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#101219 1%,transparent 39%),linear-gradient(0deg,#0e1015c9,transparent 65%)}
+#portraits img{display:block;width:50%;height:100%;object-fit:cover;object-position:50% 32%}
+#launch{max-width:540px;padding-top:55px;isolation:isolate}
+.eyeline{color:#ffca73}
+.eyeline:before{content:"";width:26px;height:2px;background:currentColor}
+#headline{font-size:clamp(45px,min(7.4vw,13vh),96px);font-weight:900;line-height:.96;letter-spacing:-.045em;margin:16px 0 23px;text-wrap:balance}
+#headline strong{font-weight:inherit;color:#ffca73}
+#copy{max-width:410px;font-size:clamp(15px,1.3vw,18px);margin:0;color:#e6e5e2;text-wrap:pretty}
+#meter{margin-top:26px;max-width:410px}
+progress{appearance:none;border:0;background:#333943;height:5px;width:100%;display:block;overflow:hidden;border-radius:5px;accent-color:#e1fb78}
+progress::-webkit-progress-bar{background:#383a43}
+progress::-webkit-progress-value{background:#e1fb78}
+progress::-moz-progress-bar{background:#e1fb78}
+.transfer{margin-top:11px;justify-content:space-between;letter-spacing:.06em;color:#ddd;font-size:11px;font-variant-numeric:tabular-nums}
+#percent{color:#e1fb78}
+#retry{margin-top:22px;background:#e1fb78;border:none;padding:15px 28px;color:#151613;border-radius:10px;font:800 16px -apple-system,BlinkMacSystemFont,sans-serif;cursor:pointer}
+@media(max-aspect-ratio:1/1){
+ #intro{padding-bottom:max(8vh,env(safe-area-inset-bottom))}
+ #portraits{width:100%;height:68%;inset:0 0 auto}
+ #portraits:after{background:linear-gradient(0deg,#0e1015 1%,#0e1015d1 21%,transparent 51%,#0003 86%,#000b 100%)}
+ #launch{max-width:none;padding-top:30vh}
+ #meter{max-width:none}
+ #headline{font-size:clamp(44px,12vw,78px)}
+ #intro:not(.hasArt){background:radial-gradient(ellipse at 78% 18%,#293b42,transparent 70%),#0e1015}
+}
+@media(max-height:480px){
+ #intro{padding:18px 6vw}
+ #launch{padding-top:18px;max-width:57%}
+ #headline{font-size:9.4vh;margin:8px 0 10px}
+ #meter{margin-top:14px}
+ #copy{font-size:14px}
+ header i{width:30px;height:30px;font-size:19px}
+}
+@media(prefers-reduced-motion:reduce){#portraits{transition:none}}
+</style>
+</head>
+<body>
+<main id="intro">
+ <header><b><i>M</i>Mighty One Music</b></header>
+ <div id="portraits" aria-hidden="true"></div>
+ <div id="launch">
+  <div class="eyeline" id="category">Private playtest</div>
+  <h1 id="headline">Opening the studio</h1>
+  <p id="copy" role="status">Getting your game ready.</p>
+  <div id="meter">
+   <progress id="progress" aria-label="Game download" max="100" value="0"></progress>
+   <div class="transfer"><span id="amount">Checking your link</span><span id="percent">0%</span></div>
+  </div>
+  <button id="retry" hidden>Try again</button>
+  <noscript>Please turn on JavaScript and open the full invitation in Safari or Chrome.</noscript>
+ </div>
+</main>
+<script>;(()=>{
+'use strict'
+const parts=[["p-d16bc2e8f573756118f3.bin",2459081],["p-58f98abea04d177108da.bin",5821489],["p-9547d400dfdb61d1927e.bin",4792863],["p-078e6bead6bf19bbef9c.bin",4217911],["p-a254258c809acac83fe1.bin",5242980],["p-35c555c2f44d8fa6a34a.bin",4982679],["p-4f88038dc634bdc356eb.bin",2032607]]
+const byId=id=>document.getElementById(id)
+const total=parts.reduce((n,x)=>n+x[1],0),received=parts.map(()=>0)
+const invitation=location.hash.slice(1).split('/')[0]
+const changed=()=>location.reload()
+let stage='invitation',stopped=false
+function problem(title,message,retry=false){
+ stopped=true
+ if(!byId('headline'))return
+ byId('headline').textContent=title
+ byId('copy').textContent=message
+ byId('meter').hidden=true
+ byId('retry').hidden=!retry
+ byId('retry').onclick=()=>location.reload()
+}
+function needLink(){
+ problem('Open the full invite','Use the complete link from Mighty One Music, including everything after the #. If your messaging app cut it short, copy the whole link into Safari or Chrome.')
+}
+function update(index,value){
+ received[index]=value
+ const n=received.reduce((a,b)=>a+b,0)
+ const progress=Math.min(100,Math.floor(100*n/total))
+ byId('percent').textContent=progress+'%'
+ byId('progress').value=progress
+ byId('amount').textContent=n===total?'Starting the game':(n/1e6).toFixed(1)+' of '+(total/1e6).toFixed(1)+' MB'
+}
+async function read(index,retry=false){
+ const request=new AbortController(),[name,wanted]=parts[index]
+ let timeout
+ function reset(){clearTimeout(timeout);timeout=setTimeout(()=>request.abort(),26000)}
+ try{
+  reset()
+  const res=await fetch('./'+name,{credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',signal:request.signal,cache:retry?'reload':'default'})
+  if(!res.ok)throw Error('Could not download game')
+  let bytes
+  if(!res.body?.getReader){
+   bytes=new Uint8Array(await res.arrayBuffer())
+   if(bytes.length!==wanted)throw Error('Download incomplete')
+   update(index,bytes.length)
+  }else{
+   const reader=res.body.getReader()
+   bytes=new Uint8Array(wanted)
+   let n=0
+   while(true){
+    const {done,value}=await reader.read()
+    if(done)break
+    reset()
+    bytes.set(value,n);n+=value.byteLength;update(index,n)
+   }
+   if(n!==wanted)throw Error('Download incomplete')
+  }
+  return bytes
+ }catch(e){
+  if(retry||stopped)throw e
+  return read(index,true)
+ }finally{clearTimeout(timeout)}
+}
+const asURL=(b,type)=>URL.createObjectURL(new Blob([b],{type}))
+async function start(){
+ if(!/^[A-Za-z0-9_-]{43}$/.test(invitation))return needLink()
+ if(!globalThis.crypto?.subtle||!globalThis.TextDecoder||!window.fetch){
+  return problem('Open in a browser','Open the full invitation in an up-to-date version of Safari or Chrome using HTTPS.')
+ }
+ const raw=Uint8Array.from(atob(invitation.replace(/-/g,'+').replace(/_/g,'/')+'='),letter=>letter.charCodeAt(0))
+ const key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt'])
+ async function unlock(index){
+  const b=await read(index)
+  const options={name:'AES-GCM',iv:b.subarray(0,12),additionalData:new TextEncoder().encode('M1/v1/'+index),tagLength:128}
+  return new Uint8Array(await crypto.subtle.decrypt(options,key,b.subarray(12)))
+ }
+ const first=await unlock(0)
+ stage='download'
+ const split=new DataView(first.buffer).getUint32(0)+4
+ const boot=JSON.parse(new TextDecoder().decode(first.subarray(4,split)))
+ const media={}
+ let pos=split
+ for(const [name,type,len] of boot.pictures){
+  media[name]=asURL(first.subarray(pos,pos+len),type)
+  pos+=len
+ }
+ if(pos!==first.length||parts.length!==boot.tracks.length+1)throw Error('Game data mismatch')
+ byId('intro').classList.add('hasArt')
+ const portraits=byId('portraits')
+ for(const f of ['mia.jpg','devan.jpg']){
+  const img=new Image();img.src=media[f];img.alt='';portraits.append(img)
+ }
+ portraits.classList.add('on')
+ byId('category').textContent='Mighty One Studios'
+ byId('headline').innerHTML='Lailani <strong>Island</strong>'
+ byId('copy').textContent='Loading Mia and Devan’s music and videos.'
+ document.title='Lailani Island • Mighty One Studios'
+ let next=1
+ async function worker(){
+  while(next<parts.length&&!stopped){
+   const i=next++,[file,type]=boot.tracks[i-1]
+   media[file]=asURL(await unlock(i),type)
+  }
+ }
+ await Promise.all([worker(),worker(),worker()])
+ if(stopped)return
+ stage='boot'
+ window.media=media
+ if(boot.pass)window.mightyPass=boot.pass
+ const style=document.createElement('style');style.textContent=boot.css
+ const program=document.createElement('script')
+ program.src=asURL(boot.code,'text/javascript')
+ program.onload=()=>URL.revokeObjectURL(program.src)
+ program.onerror=()=>{
+  const p=document.createElement('p')
+  p.textContent='The game couldn’t start. Reopen your full link in Safari or Chrome.'
+  document.body.replaceChildren(p)
+ }
+ window.removeEventListener('hashchange',changed)
+ byId('splashStyle').replaceWith(style)
+ document.body.innerHTML=boot.shell
+ document.head.append(document.createComment(boot.licenses.replaceAll('--','—')))
+ document.body.append(program)
+}
+window.addEventListener('hashchange',changed)
+start().catch(err=>{
+ if(stage==='invitation'&&err.name==='OperationError')needLink()
+ else problem('Let’s try again','The game couldn’t finish loading. Check your connection and try again. No account is needed.',true)
+})
+})()
+</script>
+</body>
+</html>
